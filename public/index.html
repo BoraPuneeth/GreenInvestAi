@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GreenInvest AI</title>
+<meta name="claude:search" content="GreenInvest AI picks sustainability projects for a budget. You enter a budget and project types with costs; it estimates savings and CO2, then shows a portfolio across tabbed pages with a top menu. Sage green with a wind and solar illustration.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="#home">🌿 GreenInvest AI</a><nav id="nav" aria-label="Pages"></nav></header>
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <div>
+        <h1>Intelligent<br>green investing</h1>
+        <p>Enter a budget and your projects. The agent does the rest.</p>
+        <div class="glass"><span>Top project in your portfolio</span><b id="best">Run the analysis</b></div>
+      </div>
+      <svg viewBox="0 0 420 240" role="img" aria-label="Illustration of wind turbines, solar panels and trees">
+        <ellipse cx="215" cy="214" rx="185" ry="20" fill="#2f4a2f" opacity=".15"/>
+        <path d="M30 170L215 100L400 170L215 232Z" fill="#8fb466"/><path d="M30 170L215 232V244L30 182ZM215 232L400 170V182L215 244Z" fill="#5d7a45"/>
+        <g stroke="#f7faf5" stroke-width="5" stroke-linecap="round"><path d="M112 152V55M300 135V30M352 158V80"/></g>
+        <g fill="#fff">
+          <g transform="translate(112 55)"><g class="spin"><path d="M0 0L-4-40 3-38ZM0 0L36 17 30 22ZM0 0L-33 23-33 15Z"/></g><circle r="4"/></g>
+          <g transform="translate(300 30)"><g class="spin"><path d="M0 0L-3-28 3-27ZM0 0L25 12 21 16ZM0 0L-23 16-23 10Z"/></g><circle r="4"/></g>
+          <g transform="translate(352 80)"><g class="spin"><path d="M0 0L-3-26 3-25ZM0 0L23 11 19 15ZM0 0L-21 15-21 9Z"/></g><circle r="3"/></g>
+        </g>
+        <path d="M150 150L235 122L290 143L205 176Z" fill="#20404f"/><path d="M178 141L232 164M207 132L262 153M178 164L263 134" stroke="#8fc3d6" stroke-width="1.5"/>
+        <path d="M150 150L205 176V192L150 167Z" fill="#dfe6da"/><path d="M205 176L290 143V159L205 192Z" fill="#c5d0c0"/>
+        <g fill="#2f6b3a"><circle cx="68" cy="168" r="13"/><circle cx="92" cy="180" r="11"/><circle cx="118" cy="191" r="14"/><circle cx="148" cy="202" r="11"/><circle cx="178" cy="212" r="13"/><circle cx="262" cy="200" r="12"/><circle cx="292" cy="190" r="14"/><circle cx="324" cy="180" r="11"/><circle cx="352" cy="170" r="12"/></g>
+      </svg>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="head"><h2>Your inputs</h2><div><button type="button" class="ghost" id="sample">Load sample</button> <button type="button" class="ghost" id="clear">Clear</button></div></div>
+        <label>Total budget (₹ lakh)<input id="budget" type="number" min="0" step="any" placeholder="e.g. 50"></label>
+        <div id="projects"></div>
+        <div class="head"><button type="button" class="ghost" id="add">+ Add project</button><button type="button" id="analyze">Analyze with AI agent</button></div>
+        <div id="errors" role="alert"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+  <section id="evaluator" class="page"></section>
+  <section id="selector" class="page"></section>
+  <section id="agent" class="page">
+    <h2>AI Investment Agent</h2>
+    <div class="cols">
+      <div class="card"><h3>Agent steps</h3><ol id="steps"></ol></div>
+      <div class="card"><h3>Ask about your results</h3><div id="chat" aria-live="polite"></div>
+        <form id="ask"><input id="q" aria-label="Question" placeholder="e.g. why EV Shuttle?" autocomplete="off"><button>Ask</button></form>
+        <p class="muted">Try: best project, why &lt;project name&gt;, savings, CO₂, deferred. This is a rule-based agent.</p></div>
+    </div>
+  </section>
+  <section id="portfolio" class="page"></section>
+  <section id="selected" class="page"></section>
+  <section id="deferred" class="page"></section>
+  <section id="finance" class="page"></section>
+  <section id="logs" class="page"></section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
